@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny Homestay | Veeranarayanam, S. Kota</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .hero-slide,
+        .exp-slide {
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .hero-slide.active,
+        .exp-slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* Modal Animation */
+        #bookingModal {
+            display: none;
+        }
+
+        #bookingModal.flex {
+            display: flex;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-content {
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        /* Custom Scrollbar Hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-stone-50 text-stone-900 selection:bg-amber-200">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="">
+                    <img src="assets/logo.png" alt="Logo" class="w-12 h-12 rounded-full">
+                </div>
+                <span id="navLogo" class="text-2xl font-bold tracking-tight text-white uppercase">
+                    SUNNY <span class="text-amber-500 font-medium text-lg italic serif capitalize">Homestay</span>
+                </span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="main.html#home"
+                    class="nav-link text-sm font-semibold text-white/90 hover:text-amber-500 transition-colors">Home</a>
+                <a href="main.html#rooms"
+                    class="nav-link text-sm font-semibold text-white/90 hover:text-amber-500 transition-colors">Rooms</a>
+                <a href="amenities.html"
+                    class="nav-link text-sm font-semibold text-white/90 hover:text-amber-500 transition-colors">Amenities</a>
+                <a href="main.html#experience"
+                    class="nav-link text-sm font-semibold text-white/90 hover:text-amber-500 transition-colors">Experience</a>
+                <a href="main.html#testimonials"
+                    class="nav-link text-sm font-semibold text-white/90 hover:text-amber-500 transition-colors">Testimonials</a>
+                <a href="gallery.html"
+                    class="nav-link text-sm font-semibold text-white/90 hover:text-amber-500 transition-colors">Gallery</a>
+
+                <a href="tel:09000462221"
+                    class="bg-amber-500 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-amber-600 transition-all shadow-lg flex items-center gap-2 active:scale-95">
+                    <i data-lucide="phone" class="w-4 h-4"></i> 090004 62221
+                </a>
+            </div>
+
+            <button class="md:hidden text-white" onclick="toggleMenu()">
+                <i data-lucide="menu" id="menuIcon" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu"
+            class="hidden absolute top-full left-0 w-full bg-white shadow-xl border-t p-6 flex-col gap-4 md:hidden">
+            <a href="main.html#home" onclick="toggleMenu()" class="text-lg font-bold text-stone-800">Home</a>
+            <a href="main.html#rooms" onclick="toggleMenu()" class="text-lg font-bold text-stone-800">Rooms</a>
+            <a href="amenities.html" class="text-lg font-bold text-stone-800">Amenities</a>
+            <a href="gallery.html" class="text-lg font-bold text-stone-800">Gallery</a>
+            <a href="main.html#contact" onclick="toggleMenu()" class="text-lg font-bold text-stone-800">Contact</a>
+            <a href="tel:09000462221" class="bg-amber-500 text-white w-full py-4 rounded-xl font-bold text-center">Call
+                Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div id="hero-slider" class="absolute inset-0">
+            <div class="hero-slide active absolute inset-0">
+                <div class="absolute inset-0 bg-black/40 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1542332213-31f87348057f?auto=format&fit=crop&q=80&w=2000"
+                    class="w-full h-full object-cover">
+            </div>
+            <div class="hero-slide absolute inset-0">
+                <div class="absolute inset-0 bg-black/40 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=2000"
+                    class="w-full h-full object-cover">
+            </div>
+            <div class="hero-slide absolute inset-0">
+                <div class="absolute inset-0 bg-black/40 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&q=80&w=2000"
+                    class="w-full h-full object-cover">
+            </div>
+        </div>
+
+        <div class="relative z-20 text-center px-6 max-w-4xl">
+            <div
+                class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-white text-sm font-medium mb-6">
+                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+                Veeranarayanam, Srungavarapu kota
+            </div>
+            <h1 class="text-5xl md:text-8xl font-bold text-white mb-6 leading-[1.1] drop-shadow-lg">
+                Experience Pure <br />
+                <span class="text-amber-400 italic serif">Luxury in Nature.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Welcome to Sunny Homestay. Your premier escape featuring an outdoor pool, child-friendly activities, and
+                authentic S. Kota hospitality.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#rooms"
+                    class="bg-amber-500 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-amber-600 transition-all flex items-center justify-center gap-2 shadow-xl">
+                    Book Your Stay <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Grid -->
+    <section id="amenities" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-amber-600 font-bold tracking-widest uppercase text-sm">Amenities & Services</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-stone-900 mt-2">Everything You Need</h2>
+                <div class="h-1 w-20 bg-amber-400 mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Category 1 -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-stone-900 border-l-4 border-amber-500 pl-4">Popular & Essentials
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="waves" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Outdoor Pool</div>
+                                <div class="text-xs text-stone-500">Refreshing swim</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="car" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Free Parking</div>
+                                <div class="text-xs text-stone-500">Onsite secure</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="wifi" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Free Wi-Fi</div>
+                                <div class="text-xs text-stone-500">High speed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-stone-900 border-l-4 border-amber-500 pl-4">Services & Kids</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="sparkles" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Housekeeping</div>
+                                <div class="text-xs text-stone-500">Daily cleaning</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="baby" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Child Friendly</div>
+                                <div class="text-xs text-stone-500">Activities for kids</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="dog" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Pet Friendly</div>
+                                <div class="text-xs text-stone-500">Dogs/Cats allowed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-stone-900 border-l-4 border-amber-500 pl-4">Facilities</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="refrigerator" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Room Extras</div>
+                                <div class="text-xs text-stone-500">Fridge & Microwave</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="thermometer" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Air Conditioning</div>
+                                <div class="text-xs text-stone-500">Climate control</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="bath" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Private Bath</div>
+                                <div class="text-xs text-stone-500">Modern showers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-stone-900 border-l-4 border-amber-500 pl-4">Policy</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="ban" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Smoke Free</div>
+                                <div class="text-xs text-stone-500">Healthy environment</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="smartphone" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">NFC & Cash</div>
+                                <div class="text-xs text-stone-500">Mobile payments</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-2 hover:bg-stone-50 rounded-xl transition-all">
+                            <i data-lucide="heart-pulse" class="text-amber-500"></i>
+                            <div>
+                                <div class="font-bold text-stone-800">Doctor on Call</div>
+                                <div class="text-xs text-stone-500">24/7 Support</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div class="max-w-2xl">
+                    <span class="text-amber-600 font-bold tracking-widest uppercase text-sm">Accommodation</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-stone-900 mt-2">Designed for Comfort</h2>
+                </div>
+                <div class="mt-4 md:mt-0 flex gap-2">
+                    <span
+                        class="bg-green-100 text-green-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i> Smoke-Free Property
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Room 1 -->
+                <div
+                    class="bg-white rounded-[2.5rem] overflow-hidden group shadow-xl hover:-translate-y-2 transition-all duration-500">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-amber-500 px-4 py-2 rounded-2xl font-bold text-white">
+                            ₹2,499</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Sunrise Suite</h3>
+                        <div class="space-y-2 mb-8 text-stone-500 text-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div> AC Room
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div> Private Balcony
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div> Modern Shower
+                            </div>
+                        </div>
+                        <button onclick="openBooking('Sunrise Suite')"
+                            class="w-full py-4 bg-stone-900 text-white rounded-2xl font-bold hover:bg-amber-500 transition-all">Book
+                            This Room</button>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div
+                    class="bg-white rounded-[2.5rem] overflow-hidden group shadow-xl hover:-translate-y-2 transition-all duration-500">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-amber-500 px-4 py-2 rounded-2xl font-bold text-white">
+                            ₹1,899</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Valley View Deluxe</h3>
+                        <div class="space-y-2 mb-8 text-stone-500 text-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div> AC Room
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div> Refrigerator
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div> Microwave
+                            </div>
+                        </div>
+                        <button onclick="openBooking('Valley View Deluxe')"
+                            class="w-full py-4 bg-stone-900 text-white rounded-2xl font-bold hover:bg-amber-500 transition-all">Book
+                            This Room</button>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div
+                    class="bg-white rounded-[2.5rem] overflow-hidden group shadow-xl hover:-translate-y-2 transition-all duration-500">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-amber-500 px-4 py-2 rounded-2xl font-bold text-white">
+                            ₹3,999</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Family Haven</h3>
+                        <div class="space-y-2 mb-8 text-stone-500 text-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div> Child Friendly
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div> Extra Space
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div> 2 King Beds
+                            </div>
+                        </div>
+                        <button onclick="openBooking('Family Haven')"
+                            class="w-full py-4 bg-stone-900 text-white rounded-2xl font-bold hover:bg-amber-500 transition-all">Book
+                            This Room</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section (Animated Slider) -->
+    <section id="experience"
+        class="py-24 bg-stone-900 text-white overflow-hidden relative min-h-[650px] md:min-h-[550px]">
+        <div id="experience-slider" class="max-w-7xl mx-auto px-6 relative h-full">
+
+            <!-- Experience Slide 1 -->
+            <div class="exp-slide active absolute inset-x-6 top-0 grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-amber-400 font-bold tracking-widest uppercase text-sm">Local Living</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-8 serif">Srungavarapu Kota's <br />Best Kept
+                        Secret.</h2>
+                    <p class="text-stone-400 text-lg mb-8 leading-relaxed">
+                        Nestled in Veeranarayanam, our homestay offers more than just a place to sleep. It's a hub for
+                        local exploration and serene relaxation.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+                            <i data-lucide="sun" class="text-amber-400"></i>
+                            <span class="font-semibold text-stone-200">Morning Yoga & Sunrise Walks</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="assets/exp-img.jpg"
+                        class="rounded-[3rem] shadow-2xl w-full object-cover aspect-[4/5] md:aspect-video"
+                        alt="Resort Life">
+                </div>
+            </div>
+
+            <!-- Experience Slide 2 -->
+            <div class="exp-slide absolute inset-x-6 top-0 grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-amber-400 font-bold tracking-widest uppercase text-sm">Poolside Bliss</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-8 serif">Dive into Pure <br />Serenity.</h2>
+                    <p class="text-stone-400 text-lg mb-8 leading-relaxed">
+                        Spend your afternoons by our outdoor pool. Whether it's a refreshing dip or lounging with a
+                        book, the atmosphere is perfectly still.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+                            <i data-lucide="waves" class="text-amber-400"></i>
+                            <span class="font-semibold text-stone-200">Outdoor Pool Access</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=1000"
+                        class="rounded-[3rem] shadow-2xl w-full object-cover aspect-[4/5] md:aspect-video"
+                        alt="Poolside">
+                </div>
+            </div>
+
+            <!-- Experience Slide 3 -->
+            <div class="exp-slide absolute inset-x-6 top-0 grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-amber-400 font-bold tracking-widest uppercase text-sm">Family & Kids</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-8 serif">Memories for the <br />Whole Family.</h2>
+                    <p class="text-stone-400 text-lg mb-8 leading-relaxed">
+                        With child-friendly activities and spacious havens, we ensure that every member of the family,
+                        including pets, feels right at home.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+                            <i data-lucide="baby" class="text-amber-400"></i>
+                            <span class="font-semibold text-stone-200">Child-Friendly Activities</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&q=80&w=1000"
+                        class="rounded-[3rem] shadow-2xl w-full object-cover aspect-[4/5] md:aspect-video"
+                        alt="Adventure">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="mb-16">
+                <span class="text-amber-600 font-bold tracking-widest uppercase text-sm">Guest Stories</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-stone-900 mt-2 serif">What Our Visitors Say</h2>
+            </div>
+
+            <!-- Testimonial Wrapper with Side Arrows -->
+            <div class="relative group">
+                <!-- Left Arrow -->
+                <button onclick="scrollTestimonials('left')"
+                    class="absolute -left-4 md:-left-8 top-1/2 -translate-y-1/2 z-20 p-4 rounded-full bg-white border border-stone-200 text-stone-400 hover:bg-amber-500 hover:text-white hover:border-amber-500 transition-all shadow-lg flex items-center justify-center">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Scrollable Container -->
+                <div id="testimonialContainer"
+                    class="flex gap-8 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-8 px-4 scroll-smooth">
+                    <!-- Testimonial 1 -->
+                    <div
+                        class="min-w-full md:min-w-[450px] snap-center bg-stone-50 p-10 rounded-[2.5rem] mt-5 border border-stone-100 shadow-sm relative group hover:bg-white hover:shadow-xl transition-all duration-500 flex-shrink-0">
+                        <div
+                            class="absolute -top-4 -left-4 bg-amber-500 p-3 rounded-2xl text-white shadow-lg group-hover:scale-110 transition-transform">
+                            <i data-lucide="quote" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex gap-1 mb-6">
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                        </div>
+                        <p class="text-stone-600 italic mb-8 leading-relaxed">
+                            "The sunrise from the balcony was breathtaking. Truly the best stay in Srungavarapu Kota.
+                            The pool area is very well maintained."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center font-bold text-amber-600 uppercase">
+                                RK</div>
+                            <div>
+                                <div class="font-bold text-stone-900">Rajesh K.</div>
+                                <div class="text-xs text-stone-400 uppercase font-bold tracking-wider">Family Vacation
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div
+                        class="min-w-full md:min-w-[450px] snap-center bg-stone-50 p-10 rounded-[2.5rem] mt-5 border border-stone-100 shadow-sm relative group hover:bg-white hover:shadow-xl transition-all duration-500 flex-shrink-0">
+                        <div
+                            class="absolute -top-4 -left-4 bg-amber-500 p-3 rounded-2xl text-white shadow-lg group-hover:scale-110 transition-transform">
+                            <i data-lucide="quote" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex gap-1 mb-6">
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                        </div>
+                        <p class="text-stone-600 italic mb-8 leading-relaxed">
+                            "Amazing hospitality! The kids loved the activities and the local breakfast was delicious.
+                            We felt very safe and comfortable."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center font-bold text-amber-600 uppercase">
+                                SM</div>
+                            <div>
+                                <div class="font-bold text-stone-900">Sneha M.</div>
+                                <div class="text-xs text-stone-400 uppercase font-bold tracking-wider">Weekend Stay
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div
+                        class="min-w-full md:min-w-[450px] snap-center bg-stone-50 p-10 rounded-[2.5rem] mt-5 border border-stone-100 shadow-sm relative group hover:bg-white hover:shadow-xl transition-all duration-500 flex-shrink-0">
+                        <div
+                            class="absolute -top-4 -left-4 bg-amber-500 p-3 rounded-2xl text-white shadow-lg group-hover:scale-110 transition-transform">
+                            <i data-lucide="quote" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex gap-1 mb-6">
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                        </div>
+                        <p class="text-stone-600 italic mb-8 leading-relaxed">
+                            "Perfect weekend getaway. Quiet, clean, and very close to nature. Highly recommended for
+                            anyone visiting Veeranarayanam!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center font-bold text-amber-600 uppercase">
+                                AV</div>
+                            <div>
+                                <div class="font-bold text-stone-900">Amit V.</div>
+                                <div class="text-xs text-stone-400 uppercase font-bold tracking-wider">Solo Traveler
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div
+                        class="min-w-full md:min-w-[450px] snap-center bg-stone-50 p-10 rounded-[2.5rem] mt-5 border border-stone-100 shadow-sm relative group hover:bg-white hover:shadow-xl transition-all duration-500 flex-shrink-0">
+                        <div
+                            class="absolute -top-4 -left-4 bg-amber-500 p-3 rounded-2xl text-white shadow-lg group-hover:scale-110 transition-transform">
+                            <i data-lucide="quote" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex gap-1 mb-6">
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                        </div>
+                        <p class="text-stone-600 italic mb-8 leading-relaxed">
+                            "The staff goes above and beyond to make you feel at home. The property location in
+                            Veeranarayanam is peaceful and serene."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center font-bold text-amber-600 uppercase">
+                                LP</div>
+                            <div>
+                                <div class="font-bold text-stone-900">Lakshmi P.</div>
+                                <div class="text-xs text-stone-400 uppercase font-bold tracking-wider">Group Trip</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Arrow -->
+                <button onclick="scrollTestimonials('right')"
+                    class="absolute -right-4 md:-right-8 top-1/2 -translate-y-1/2 z-20 p-4 rounded-full bg-white border border-stone-200 text-stone-400 hover:bg-amber-500 hover:text-white hover:border-amber-500 transition-all shadow-lg flex items-center justify-center">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-4xl font-bold text-stone-900 mb-6">Plan Your Trip</h2>
+                <p class="text-stone-500 mb-10 text-lg">We welcome you with open arms. We accept Cash and NFC Mobile
+                    Payments. Please note we do not accept Credit Cards.</p>
+
+                <div class="space-y-6">
+                    <div class="bg-white p-8 rounded-[2rem] flex gap-6 items-center border border-stone-100 shadow-sm">
+                        <div class="bg-amber-500 p-4 rounded-2xl text-white shadow-lg">
+                            <i data-lucide="phone" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <div class="text-stone-400 text-xs font-bold uppercase mb-1">Call for Assistance</div>
+                            <a href="tel:09000462221"
+                                class="text-2xl font-bold text-stone-900 hover:text-amber-500 transition-colors">090004
+                                62221</a>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-[2rem] flex gap-6 items-center border border-stone-100 shadow-sm">
+                        <div class="bg-amber-500 p-4 rounded-2xl text-white shadow-lg">
+                            <i data-lucide="map-pin" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <div class="text-stone-400 text-xs font-bold uppercase mb-1">Our Location</div>
+                            <div class="text-lg font-bold text-stone-900">Veeranarayanam, S. Kota, AP</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="h-[400px] w-full rounded-[2rem] overflow-hidden border-8 border-stone-50 shadow-inner">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3793.2046962380077!2d83.11557189999999!3d18.0620762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3bdbb4535d69f1%3A0xac3898c80a2420ba!2sSunny%20Homestay!5e0!3m2!1sen!2sin!4v1773248839791!5m2!1sen!2sin"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-8">
+                <div class="bg-amber-500 p-2 rounded-xl text-white shadow-lg">
+                    <i data-lucide="sun" class="w-6 h-6"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tight uppercase">Sunny Homestay</span>
+            </div>
+            <p class="text-stone-500 max-lg mx-auto mb-10">
+                Your happiness in Veeranarayanam, Srungavarapu kota. Built with passion for hospitality and nature.
+            </p>
+            <div class="pt-8 border-t border-white/5 text-stone-600 text-sm">
+                © <span id="year"></span> Sunny Homestay. Andhra Pradesh 535145.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-stone-900/80 backdrop-blur-sm" onclick="closeBooking()"></div>
+        <div class="relative bg-white w-full max-w-xl rounded-[2.5rem] overflow-hidden shadow-2xl modal-content">
+            <div class="bg-amber-500 p-8 text-white relative">
+                <button onclick="closeBooking()" class="absolute top-6 right-6">
+                    <i data-lucide="x" class="w-8 h-8"></i>
+                </button>
+                <span class="uppercase text-xs font-bold tracking-widest opacity-80">Booking Request</span>
+                <h3 id="modalRoomTitle" class="text-3xl font-bold mt-1 serif italic">Sunrise Suite</h3>
+            </div>
+
+            <form id="bookingForm" class="p-8 space-y-5">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-stone-400 uppercase ml-1">Full Name</label>
+                        <input required type="text" id="guestName" placeholder="John Doe"
+                            class="w-full bg-stone-50 border border-stone-100 px-6 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-amber-500/20">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-stone-400 uppercase ml-1">Contact Number</label>
+                        <input required type="tel" id="guestPhone" placeholder="1234567890"
+                            class="w-full bg-stone-50 border border-stone-100 px-6 py-3 rounded-2xl outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-stone-400 uppercase ml-1">Guests</label>
+                        <select id="guestCount"
+                            class="w-full bg-stone-50 border border-stone-100 px-6 py-3 rounded-2xl outline-none">
+                            <option>1 Member</option>
+                            <option>2 Members</option>
+                            <option>3 Members</option>
+                            <option>4+ Members</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-stone-400 uppercase ml-1">Stay Duration</label>
+                        <input type="number" id="stayDays" min="1" value="1"
+                            class="w-full bg-stone-50 border border-stone-100 px-6 py-3 rounded-2xl outline-none">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-stone-400 uppercase ml-1">Check-in Date & Time</label>
+                        <input required id="checkIn" type="datetime-local"
+                            class="w-full bg-stone-50 border border-stone-100 px-6 py-3 rounded-2xl outline-none text-sm">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-stone-400 uppercase ml-1">Check-out Date & Time</label>
+                        <input required id="checkOut" type="datetime-local"
+                            class="w-full bg-stone-50 border border-stone-100 px-6 py-3 rounded-2xl outline-none text-sm">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-amber-500 text-white py-4 rounded-2xl font-bold hover:bg-amber-600 transition-all shadow-xl shadow-amber-500/20 uppercase tracking-widest mt-4">
+                    Confirm via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Navbar scroll effect
+        window.onscroll = function () {
+            const navbar = document.getElementById('navbar');
+            const logo = document.getElementById('navLogo');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const menuIcon = document.getElementById('menuIcon');
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass', 'py-4', 'shadow-md');
+                navbar.classList.remove('py-6');
+                logo.classList.replace('text-white', 'text-stone-900');
+                menuIcon.classList.replace('text-white', 'text-stone-900');
+                navLinks.forEach(link => link.classList.replace('text-white/90', 'text-stone-600'));
+            } else {
+                navbar.classList.remove('glass', 'py-4', 'shadow-md');
+                navbar.classList.add('py-6');
+                logo.classList.replace('text-stone-900', 'text-white');
+                menuIcon.classList.replace('text-stone-900', 'text-white');
+                navLinks.forEach(link => link.classList.replace('text-stone-600', 'text-white/90'));
+            }
+        };
+
+        // Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 3500);
+
+        // Experience Section Slider
+        let currentExpSlide = 0;
+        const expSlides = document.querySelectorAll('.exp-slide');
+        setInterval(() => {
+            expSlides[currentExpSlide].classList.remove('active');
+            currentExpSlide = (currentExpSlide + 1) % expSlides.length;
+            expSlides[currentExpSlide].classList.add('active');
+        }, 3500);
+
+        // Testimonial Scroll Controls
+        function scrollTestimonials(direction) {
+            const container = document.getElementById('testimonialContainer');
+            const scrollAmount = window.innerWidth > 768 ? 500 : window.innerWidth;
+            if (direction === 'left') {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        // Booking Logic
+        const modal = document.getElementById('bookingModal');
+        const modalTitle = document.getElementById('modalRoomTitle');
+        let currentRoomName = '';
+
+        function openBooking(roomName) {
+            currentRoomName = roomName;
+            modalTitle.innerText = roomName;
+            modal.classList.add('flex');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBooking() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('bookingForm').onsubmit = function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('guestName').value;
+            const phone = document.getElementById('guestPhone').value;
+            const guests = document.getElementById('guestCount').value;
+            const days = document.getElementById('stayDays').value;
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+
+            const message = `*New Booking Request - Sunny Homestay*%0A%0A` +
+                `*Room:* ${currentRoomName}%0A` +
+                `*Name:* ${name}%0A` +
+                `*Contact:* ${phone}%0A` +
+                `*Guests:* ${guests}%0A` +
+                `*Duration:* ${days} Days%0A` +
+                `*Check-in:* ${checkIn}%0A` +
+                `*Check-out:* ${checkOut}`;
+
+            window.open(`https://wa.me/919000462221?text=${message}`, '_blank');
+            closeBooking();
+        };
+
+        // Current Year
+        document.getElementById('year').innerText = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

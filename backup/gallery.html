@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Sunny Homestay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 1.5rem;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            transition: transform 0.7s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-stone-50 text-stone-900">
+
+    <!-- Navbar -->
+    <nav class="w-full z-50 transition-all duration-500 py-6 glass shadow-md bg-white sticky top-0">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div>
+                    <img src="assets/logo.png" alt="Logo" class="w-12 h-12 rounded-full">
+                </div>
+                <a href="main.html" class="text-2xl font-bold tracking-tight text-stone-900 uppercase">
+                    SUNNY <span class="text-amber-500 font-medium text-lg italic serif capitalize">Homestay</span>
+                </a>
+            </div>
+            <div>
+                <a href="main.html"
+                    class="flex items-center gap-2 bg-stone-900 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-amber-500 transition-colors shadow-lg active:scale-95">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="text-center mb-16">
+            <span class="text-amber-600 font-bold tracking-widest uppercase text-sm">Visual Journey</span>
+            <h1 class="text-5xl font-bold text-stone-900 mt-2 serif">Our Gallery</h1>
+            <div class="h-1 w-20 bg-amber-400 mx-auto mt-6 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[250px]">
+            <div class="gallery-item lg:row-span-2 shadow-xl">
+                <img src="https://images.unsplash.com/photo-1542332213-31f87348057f?auto=format&fit=crop&q=80&w=1000"
+                    alt="Resort View">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Scenic Views</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=800"
+                    alt="Room Interior">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Luxury Interiors</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&q=80&w=800"
+                    alt="Outdoor Pool">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Outdoor Pool</span>
+                </div>
+            </div>
+            <div class="gallery-item lg:col-span-2 shadow-xl">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1200"
+                    alt="Resort Surroundings">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Immersed in Nature</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&q=80&w=800"
+                    alt="Sunrise Suite">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Cozy Rooms</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&q=80&w=800"
+                    alt="Family Activities">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Family Activities</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=800"
+                    alt="Poolside">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Relaxation</span>
+                </div>
+            </div>
+            <div class="gallery-item lg:col-span-2 shadow-xl">
+                <img src="assets/galary1.jpg" alt="Resort Surroundings">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Immersed in Nature</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="assets/galary6.jpg" alt="Sunrise Suite">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Cozy Rooms</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="assets/galary7.jpg" alt="Family Activities">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Family Activities</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="assets/galary8.jpg" alt="Poolside">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Relaxation</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="assets/galary9.jpg" alt="Poolside">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Relaxation</span>
+                </div>
+            </div>
+            <div class="gallery-item lg:col-span-2 shadow-xl">
+                <img src="assets/galary10.jpg" alt="Resort Surroundings">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Immersed in Nature</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="assets/galary11.jpg" alt="Sunrise Suite">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Cozy Rooms</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="assets/galary12.jpg" alt="Family Activities">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Family Activities</span>
+                </div>
+            </div>
+            <div class="gallery-item shadow-xl">
+                <img src="assets/galary13.jpg" alt="Poolside">
+                <div class="gallery-overlay">
+                    <span class="text-white font-bold text-xl">Relaxation</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    </div>
+
+
+
+
+    <div class="mt-20 text-center">
+        <a href="main.html"
+            class="inline-flex items-center justify-center gap-3 bg-stone-900 text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-amber-500 transition-all shadow-xl hover:-translate-y-1">
+            <i data-lucide="home" class="w-6 h-6"></i> Back to Home
+        </a>
+    </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-white py-12 mt-10">
+        <div class="max-w-7xl mx-auto px-6 text-center text-sm text-stone-500">
+            ©
+            <script>document.write(new Date().getFullYear())</script> Sunny Homestay. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
